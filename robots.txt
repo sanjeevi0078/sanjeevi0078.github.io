@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sanjeevi0078.github.io/sitemap.xml

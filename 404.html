@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found · Sanjeevi Uthchav S</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+  main { min-height: 100svh; display: grid; place-items: center; text-align: center; padding: 32px 16px; }
+  main svg { width: min(260px, 70vw); aspect-ratio: 1; display: block; margin: 0 auto 20px; overflow: visible; }
+  main h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); margin-bottom: .6rem; }
+  main p { color: var(--flour-dim); max-width: 34ch; margin: 0 auto 1.4rem; }
+</style>
+</head>
+<body class="floor">
+<main>
+  <div>
+    <svg id="k" role="img" aria-label="A kolam broken into two lines"></svg>
+    <h1>This page lost its line.</h1>
+    <p>The kolam above broke into two pieces, and the page you wanted isn't here.</p>
+    <a class="btn" href="/">Back to the doorstep</a>
+  </div>
+</main>
+<script src="/js/kolam.js"></script>
+<script>
+{
+  const K = window.Kolam, svg = document.getElementById('k'), b = new K.Board(K.diamond(2));
+  const on = K.design(b, { symmetry: 'rot4' });
+  // switch one crossing so the single line breaks into pieces
+  for (let g = 0; g < on.length; g++) { on[g] ^= 1; if (b.trace(on).length > 1) break; on[g] ^= 1; }
+  const loops = b.trace(on), bb = K.bounds(b.dots), pad = .7, NS = 'http://www.w3.org/2000/svg';
+  svg.setAttribute('viewBox', `${bb.x0 - pad} ${bb.y0 - pad} ${bb.w + pad * 2} ${bb.h + pad * 2}`);
+  const colors = ['#f6f1e6', '#eba51e', '#a8d48f'];
+  loops.forEach((l, i) => { const p = document.createElementNS(NS, 'path'); p.setAttribute('d', K.pathD(l, 1, 0, 0)); p.setAttribute('class', 'k-line'); p.setAttribute('stroke-width', .09); p.style.stroke = colors[i % 3]; svg.appendChild(p); });
+  b.dots.forEach(d => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', d[0]); c.setAttribute('cy', d[1]); c.setAttribute('r', .08); c.setAttribute('class', 'k-dot'); svg.appendChild(c); });
+}
+</script>
+</body>
+</html>
