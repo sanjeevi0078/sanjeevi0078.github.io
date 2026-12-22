@@ -94,7 +94,7 @@
     ],
     [
       { t: '50 students', f: 'AI and teaching', d: 'I taught AWS certification classes. 50 students passed both exams.', h: '#teaching' },
-      { t: 'Certificates', f: 'AI, cloud and security', d: 'AWS Data Engineer, Stanford\'s AI in Healthcare and more, each with a link to verify.', h: '#about' }
+      { t: 'Certificates', f: 'AI, cloud and security', d: 'AWS Data Engineer, Stanford\'s AI in Healthcare, Duke\'s Explainable AI, IBM Ethical Hacking and more, each with a link to verify.', h: '#about' }
     ]
   ];
   const FIELDS = ['Medicine', 'Security', 'AI'];
