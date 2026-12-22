@@ -89,7 +89,7 @@
       { t: 'IST-CBM', f: 'AI and medicine', d: 'An AI that explains body movement in terms a doctor would use. A paper I co-wrote.', h: '#istcbm' }
     ],
     [
-      { t: 'ReachLM', f: 'Security and AI', d: 'Tells developers which security warnings actually matter in their code.', h: '#reachlm' },
+      { t: 'ReachLM', f: 'Security and AI', d: 'Tells developers which security warnings actually matter in their code. A research paper I wrote.', h: '#reachlm' },
       { t: 'TechoTrace', f: 'Security and AI', d: 'Helps investigators spot suspicious activity on a computer. National finalist at Smart India Hackathon 2024.', h: '#techotrace' }
     ],
     [

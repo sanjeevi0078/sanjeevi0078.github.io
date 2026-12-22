@@ -165,19 +165,29 @@
   </article>
   <article class="project" id="reachlm">
     <header class="p-head wrap">
-      <p class="p-field" data-reveal><svg class="knot" viewBox="0 0 40 20" aria-hidden="true"><path d="M10 3a7 7 0 1 0 0 14c6 0 14-14 20-14a7 7 0 1 1 0 14c-6 0-14-14-20-14z"/><circle cx="10" cy="10" r="2"/><circle cx="30" cy="10" r="2"/></svg>Security × AI</p>
+      <p class="p-field" data-reveal><svg class="knot" viewBox="0 0 40 20" aria-hidden="true"><path d="M10 3a7 7 0 1 0 0 14c6 0 14-14 20-14a7 7 0 1 1 0 14c-6 0-14-14-20-14z"/><circle cx="10" cy="10" r="2"/><circle cx="30" cy="10" r="2"/></svg>Security × AI<span class="p-tag">Research paper, December 2026</span></p>
       <h3 class="p-name">ReachLM</h3>
       <p class="p-lead" data-reveal>Tells developers which security warnings actually matter in their code.</p>
       <dl class="figs" data-reveal><div><dd><span class="num-big" data-count="4">4</span></dd><dt>signals combined into one score</dt></div><div><dd><span class="num-big" data-count="3">3</span></dd><dt>answers: reachable, not reached, or can’t tell</dt></div><div><dd><span class="num-big" data-count="73">73</span></dd><dt>automated tests</dt></div></dl>
     </header>
     <div class="p-body wrap">
       <div class="copy" data-reveal><p>Almost every app is built on code written by other people, called libraries. When a library has a known security hole, scanners warn every app that uses it, even if the app never touches the broken part. Teams end up buried in warnings.</p>
-      <p>ReachLM follows the paths through your code to check whether it can actually reach the broken part. When it can't tell, it says so and asks a person, instead of guessing.</p>
+      <p>ReachLM follows the paths through your code to check whether it can actually reach the broken part. When it can't tell, it says so and asks a person, instead of guessing. I wrote it up as a research paper, as the sole author.</p>
       <details class="tech">
         <summary>The technical version</summary>
         <p>Python and TypeScript. An Exploitability-Reachability Score combines call-graph distance, a language model's semantic confidence, EPSS and CISA KEV exploit pressure, and taint plausibility. PyCG doesn't run on Python 3.13, so I wrote the call-graph analyser from scratch on the AST; when a call can't be resolved it reports "unresolved" rather than guessing. A VS Code extension routes uncertain cases to a reviewer and logs each decision. The evaluation compares raw matching, static-only and the full pipeline. 73 tests (56 Python, 17 TypeScript).</p>
+        <p class="cite">Sanjeevi Uthchav S. ReachLM: Confidence-Calibrated, False-Negative-Averse Vulnerability Reachability Adjudication for Python. Preprint, Zenodo, December 2026.</p>
+<pre id="bibtex-reachlm">@misc{uthchav2026reachlm,
+  author    = {Uthchav S, Sanjeevi},
+  title     = {{ReachLM}: Confidence-Calibrated, False-Negative-Averse Vulnerability
+               Reachability Adjudication for Python},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24749720}
+}</pre>
+        <button class="btn small-btn" type="button" data-copy-from="bibtex-reachlm">Copy BibTeX</button>
       </details>
-      <p class="go"><a href="https://github.com/sanjeevi0078/reachlm">GitHub</a></p>
+      <p class="go"><a href="https://doi.org/10.5281/zenodo.24749720">Read the paper</a><a href="https://github.com/sanjeevi0078/reachlm">GitHub</a></p>
       </div>
       <figure class="toy" id="toy-reach">
       <figcaption>A made-up app. Pick a case and follow the path.</figcaption>
@@ -315,7 +325,6 @@
           <figcaption><b>AI and ML approaches of drug and vaccine design</b>, Phytonanos Drug Technologies. June 2026, certificate AIMLDVD26058.</figcaption>
         </figure>
       </div>
-      <p class="also"><b>Also completed on Coursera.</b> AI: RAG and Agentic AI (IBM), Generative AI Engineering (IBM), MLOps (Duke), Mathematics for Machine Learning (Imperial College London), LLM Optimization and Evaluation, Generative AI Leader (Google Cloud). Security: Google Cybersecurity, IBM Cybersecurity Analyst, Microsoft Cybersecurity Analyst, Google Cloud Cybersecurity.</p>
     </div>
   </div>
 </section>
