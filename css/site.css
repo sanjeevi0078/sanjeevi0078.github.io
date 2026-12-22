@@ -230,7 +230,7 @@ details.tech .cite { color: var(--ink); }
 details.tech pre { font: 12.5px/1.5 var(--mono); background: light-dark(#e5e8e2, #1f1915); padding: 12px; overflow-x: auto; border-radius: 3px; }
 .smaller { padding-block: 40px var(--sec); border-top: 1px solid var(--rule); }
 .smaller h3 { font-size: 1.5rem; margin-bottom: 1rem; }
-.also-list { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 32px; }
+.also-list { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 32px; }
 .also-list li { border-top: 1px solid var(--rule); padding-top: 12px; }
 .also-list a, .also-list b { display: block; font-family: var(--display); font-stretch: 88%; font-weight: 720; font-size: 1.15rem; color: var(--ink); margin-bottom: 4px; }
 .also-list a { color: var(--red-ink); }

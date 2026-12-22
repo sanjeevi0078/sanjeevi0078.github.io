@@ -94,7 +94,7 @@
 
 
   /* ============ big type that fits its column ============
-     Long words like "execution-alpha" can't wrap, so the type shrinks until
+     Long single words can't wrap, so the type shrinks until
      the widest line fits. The footer name grows or shrinks to fill the width. */
   function fitAll() {
     $$('[data-fit]').forEach(el => {
