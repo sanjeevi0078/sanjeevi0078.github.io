@@ -16,7 +16,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="stylesheet" href="css/site.css?v=4">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -80,10 +80,41 @@
 <main id="work" class="wall">
   <div class="wrap work-head">
     <h2 class="display" data-reveal>Things I've built</h2>
-    <p class="serif-lead" data-reveal>Four projects, in plain words. The red panels are small demos you can try, and the technical version is one click away.</p>
-    <ol class="index" data-reveal><li><a href="#oncofind"><span class="i-name">oncofind</span><span class="i-what">Stops cancer researchers being fooled by luck</span><span class="i-field">Medicine × statistics</span><span class="i-go" aria-hidden="true">↓</span></a></li><li><a href="#istcbm"><span class="i-name">IST-CBM</span><span class="i-what">An AI that explains movement the way a doctor would</span><span class="i-field">AI × medicine</span><span class="i-go" aria-hidden="true">↓</span></a></li><li><a href="#reachlm"><span class="i-name">ReachLM</span><span class="i-what">Finds the security warnings that actually matter</span><span class="i-field">Security × AI</span><span class="i-go" aria-hidden="true">↓</span></a></li><li><a href="#techotrace"><span class="i-name">TechoTrace</span><span class="i-what">Helps investigators spot suspicious activity</span><span class="i-field">Security × AI</span><span class="i-go" aria-hidden="true">↓</span></a></li></ol>
+    <p class="serif-lead" data-reveal>Five projects, in plain words. The red panels are small demos you can try, and the technical version is one click away.</p>
+    <ol class="index" data-reveal><li><a href="#bukpod"><span class="i-name">Bukpod</span><span class="i-what">An iPad library for reading to understand</span><span class="i-field">Reading × design</span><span class="i-go" aria-hidden="true">↓</span></a></li><li><a href="#oncofind"><span class="i-name">oncofind</span><span class="i-what">Stops cancer researchers being fooled by luck</span><span class="i-field">Medicine × statistics</span><span class="i-go" aria-hidden="true">↓</span></a></li><li><a href="#istcbm"><span class="i-name">IST-CBM</span><span class="i-what">An AI that explains movement the way a doctor would</span><span class="i-field">AI × medicine</span><span class="i-go" aria-hidden="true">↓</span></a></li><li><a href="#reachlm"><span class="i-name">ReachLM</span><span class="i-what">Finds the security warnings that actually matter</span><span class="i-field">Security × AI</span><span class="i-go" aria-hidden="true">↓</span></a></li><li><a href="#techotrace"><span class="i-name">TechoTrace</span><span class="i-what">Helps investigators spot suspicious activity</span><span class="i-field">Security × AI</span><span class="i-go" aria-hidden="true">↓</span></a></li></ol>
   </div>
 
+  <article class="project" id="bukpod">
+    <header class="p-head wrap">
+      <p class="p-field" data-reveal><svg class="knot" viewBox="0 0 40 20" aria-hidden="true"><path d="M10 3a7 7 0 1 0 0 14c6 0 14-14 20-14a7 7 0 1 1 0 14c-6 0-14-14-20-14z"/><circle cx="10" cy="10" r="2"/><circle cx="30" cy="10" r="2"/></svg>Reading × design<span class="p-tag">iPad app, December 2026</span></p>
+      <h3 class="p-name">Bukpod</h3>
+      <p class="p-lead" data-reveal>A library you can live in, built for reading to understand.</p>
+      <dl class="figs" data-reveal><div><dd><span class="num-big" data-count="2">2</span></dd><dt>illustrated reading rooms at launch, both free</dt></div><div><dd><span class="num-big">0</span></dd><dt>data collected: no account, no ads, no analytics</dt></div><div><dd><span class="num-big" data-count="1">1</span></dd><dt>person, from the first idea to the App Store</dt></div></dl>
+    </header>
+    <div class="p-body wrap">
+      <div class="copy" data-reveal><p>Bukpod is an iPad library and reader for EPUB books without copy protection. When you hit a hard word, you write what it means in your own words. The note goes on a sticky-note board for that group of books, and the word joins your Lexicon, saved with the book it came from and ranked from Common to Legendary.</p>
+      <p>Why I built it: I kept underlining words I didn’t understand and forgetting them a week later. So in Bukpod you don’t just look a word up: you explain it to yourself, and it stays next to the book where you found it.</p>
+      <p>Your books sit on painted shelves in an illustrated room that changes with the time of day. Two rooms come free at launch: The Dreaming Library, a library at night, and Margazhi, a Tamil December dawn with oil lamps and a kolam. I designed, built and launched it on my own.</p>
+      <details class="tech">
+        <summary>The technical version</summary>
+        <p>Swift, SwiftUI and SwiftData, with Readium as the EPUB engine and XcodeGen for the project; iPad only, built with Xcode 26. The rooms are rendered in Blender (Cycles), given a painterly post-process, and layered in the app with lighting that follows the time of day. Groups replace folders, so one book can sit on many shelves; there is a two-page reader and a yearly reading recap called Bound. Optional group suggestions run fully on-device with Apple Intelligence, and the App Store privacy label is “Data Not Collected”. I built it with AI-assisted development (Claude Code and Claude), making every product and design decision myself. Launch work: App Store listing and keywords, seven designed screenshots, age rating, privacy label, EU Digital Services Act compliance, and a support and privacy site.</p>
+      </details>
+      <p class="tags" aria-label="Built with">Swift · SwiftUI · SwiftData · Readium · Blender</p>
+      <p class="go"><a href="https://apps.apple.com/app/id6850575884">App Store</a><a href="https://sites.google.com/view/bukpod/home">Support and privacy</a></p>
+      </div>
+      <figure class="toy" id="toy-word">
+        <figcaption>Try the idea. Tap a dotted word, write what it means in your own words, and pin it.</figcaption>
+        <p class="passage">“On an exceptionally hot evening early in July a young man came out of the <button type="button" class="hard" data-w="garret">garret</button> in which he <button type="button" class="hard" data-w="lodged">lodged</button> in S. Place and walked slowly, as though in hesitation, towards K. bridge.”</p>
+        <p class="src">Crime and Punishment, Fyodor Dostoevsky, translated by Constance Garnett (1914)</p>
+        <form class="define" id="word-form" hidden>
+          <label for="word-in">What does <b id="word-w">garret</b> mean, in your words?</label>
+          <div class="define-row"><input id="word-in" maxlength="90" autocomplete="off" spellcheck="true"><button class="btn small-btn" type="submit">Pin it</button></div>
+        </form>
+        <div class="board" id="word-board" aria-live="polite"></div>
+        <p class="say" id="word-say">Nothing you type leaves this page.</p>
+      </figure>
+    </div>
+  </article>
   <article class="project" id="oncofind">
     <header class="p-head wrap">
       <p class="p-field" data-reveal><svg class="knot" viewBox="0 0 40 20" aria-hidden="true"><path d="M10 3a7 7 0 1 0 0 14c6 0 14-14 20-14a7 7 0 1 1 0 14c-6 0-14-14-20-14z"/><circle cx="10" cy="10" r="2"/><circle cx="30" cy="10" r="2"/></svg>Medicine × statistics</p>
@@ -386,7 +417,7 @@
 
 <script src="js/kolam.js"></script>
 <script src="js/stats.js"></script>
-<script src="js/site.js"></script>
+<script src="js/site.js?v=4"></script>
 <script src="js/fx.js"></script>
 </body>
 </html>

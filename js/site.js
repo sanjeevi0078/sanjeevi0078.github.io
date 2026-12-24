@@ -627,6 +627,36 @@
     setTimeout(() => { b.textContent = label; }, 1600);
   }));
 
+  /* ================= Bukpod: define a word in your own words ================= */
+  {
+    const form = $('#word-form'), input = $('#word-in'), wl = $('#word-w'), board = $('#word-board'), say = $('#word-say');
+    const notes = new Map(); let cur = null;
+    if (form) {
+      $$('#toy-word .hard').forEach(b => b.addEventListener('click', () => {
+        cur = b.dataset.w; wl.textContent = cur; form.hidden = false;
+        input.value = notes.has(cur) ? notes.get(cur).querySelector('span').textContent : '';
+        input.focus();
+      }));
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const text = input.value.trim();
+        if (!cur) return;
+        if (!text) { say.textContent = 'Write it in your own words first. That is the whole idea.'; input.focus(); return; }
+        let n = notes.get(cur);
+        if (!n) {
+          n = document.createElement('div'); n.className = 'note';
+          const w = document.createElement('b'), m = document.createElement('span'), src = document.createElement('small');
+          w.textContent = cur; src.textContent = 'from Crime and Punishment';
+          n.append(w, m, src); board.append(n); notes.set(cur, n);
+        }
+        n.querySelector('span').textContent = text;
+        $$('#toy-word .hard').forEach(b => { if (b.dataset.w === cur) b.classList.add('known'); });
+        say.textContent = notes.size === 1 ? 'Pinned. Your lexicon: 1 word. In Bukpod it stays with this book.' : `Pinned. Your lexicon: ${notes.size} words. In Bukpod they stay with this book.`;
+        form.hidden = true; cur = null;
+      });
+    }
+  }
+
   /* ================= nav: mark the section in view ================= */
   {
     const links = $$('nav.top .links a[href^="#"]');
