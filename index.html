@@ -81,7 +81,7 @@
   <div class="wrap work-head">
     <h2 class="display" data-reveal>Things I've built</h2>
     <p class="serif-lead" data-reveal>Five projects, in plain words. The red panels are small demos you can try, and the technical version is one click away.</p>
-    <ol class="index" data-reveal><li><a href="#bukpod"><span class="i-name">Bukpod</span><span class="i-what">An iPad library for reading to understand</span><span class="i-field">Reading × design</span><span class="i-go" aria-hidden="true">↓</span></a></li><li><a href="#oncofind"><span class="i-name">oncofind</span><span class="i-what">Stops cancer researchers being fooled by luck</span><span class="i-field">Medicine × statistics</span><span class="i-go" aria-hidden="true">↓</span></a></li><li><a href="#istcbm"><span class="i-name">IST-CBM</span><span class="i-what">An AI that explains movement the way a doctor would</span><span class="i-field">AI × medicine</span><span class="i-go" aria-hidden="true">↓</span></a></li><li><a href="#reachlm"><span class="i-name">ReachLM</span><span class="i-what">Finds the security warnings that actually matter</span><span class="i-field">Security × AI</span><span class="i-go" aria-hidden="true">↓</span></a></li><li><a href="#techotrace"><span class="i-name">TechoTrace</span><span class="i-what">Helps investigators spot suspicious activity</span><span class="i-field">Security × AI</span><span class="i-go" aria-hidden="true">↓</span></a></li></ol>
+    <ol class="index" data-reveal><li><a href="#bukpod"><span class="i-name">Bukpod</span><span class="i-what">An iPad library for reading to understand</span><span class="i-field">Reading × design</span><span class="i-go" aria-hidden="true">↓</span></a></li><li><a href="#oncofind"><span class="i-name">oncofind</span><span class="i-what">Stops cancer researchers being fooled by luck</span><span class="i-field">Medicine × statistics</span><span class="i-go" aria-hidden="true">↓</span></a></li><li><a href="#istcbm"><span class="i-name">IST-CBM</span><span class="i-what">An AI that explains movement the way a doctor would</span><span class="i-field">AI × medicine</span><span class="i-go" aria-hidden="true">↓</span></a></li><li><a href="#reachlm"><span class="i-name">ReachLM</span><span class="i-what">Finds the security warnings that actually matter</span><span class="i-field">Security × AI</span><span class="i-go" aria-hidden="true">↓</span></a></li><li><a href="#rtautodiff"><span class="i-name">rt-autodiff</span><span class="i-what">Gradients on a chip with no operating system</span><span class="i-field">Robotics × compilers</span><span class="i-go" aria-hidden="true">↓</span></a></li><li><a href="#elevare"><span class="i-name">Elevare</span><span class="i-what">An AI for founders with one gate on every action</span><span class="i-field">AI × systems</span><span class="i-go" aria-hidden="true">↓</span></a></li><li><a href="#ghostfix"><span class="i-name">GhostFix</span><span class="i-what">Finds GPS spoofing in public flight data</span><span class="i-field">Aviation × security</span><span class="i-go" aria-hidden="true">↓</span></a></li><li><a href="#puttrunet"><span class="i-name">PuttruNet</span><span class="i-what">Makes Siddha recipes checkable by researchers</span><span class="i-field">Siddha medicine × AI</span><span class="i-go" aria-hidden="true">↓</span></a></li><li><a href="#techotrace"><span class="i-name">TechoTrace</span><span class="i-what">Helps investigators spot suspicious activity</span><span class="i-field">Security × AI</span><span class="i-go" aria-hidden="true">↓</span></a></li></ol>
   </div>
 
   <article class="project" id="bukpod">
@@ -233,6 +233,107 @@
     </figure>
     </div>
   </article>
+  <article class="project" id="rtautodiff">
+    <header class="p-head wrap">
+      <p class="p-field" data-reveal><svg class="knot" viewBox="0 0 40 20" aria-hidden="true"><path d="M10 3a7 7 0 1 0 0 14c6 0 14-14 20-14a7 7 0 1 1 0 14c-6 0-14-14-20-14z"/><circle cx="10" cy="10" r="2"/><circle cx="30" cy="10" r="2"/></svg>Robotics × compilers<span class="p-tag">Rust crate and research paper, December 2026</span></p>
+      <h3 class="p-name">rt-autodiff</h3>
+      <p class="p-lead" data-reveal>Lets a robot controller work out its own corrections on a chip with no operating system, without ever asking for memory.</p>
+      <dl class="figs" data-reveal><div><dd><span class="num-big">0</span><small>from 4</small></dd><dt>calls for memory left in the compiled code, checked by taking the binary apart</dt></div><div><dd><span class="num-big">6.4–7.1×</span></dd><dt>faster than the nearest Rust library doing the same job</dt></div><div><dd><span class="num-big">51.2×</span></dd><dt>less memory to work back through 512 steps of flight</dt></div></dl>
+    </header>
+    <div class="p-body wrap">
+      <div class="copy" data-reveal><p>A flight controller has about a millisecond to decide its next move, on a chip with no operating system and no memory to spare. To decide, it needs to know how much each small change to a control would change the outcome.</p>
+      <p>Rust has an experimental way to work that out automatically. I took the compiled machine code apart and found it quietly calling the C library for memory, in a place where Rust’s own counter reported zero. On a bare chip there is no such library, so the program will not even finish building. I reported it to the Rust project as issue 168037, and it led to two more reports and a draft fix.</p>
+      <p>rt-autodiff does the same work in a fixed amount of memory, and its own test suite takes the finished binary apart to prove no such call slipped in. It is free on crates.io, and I wrote it up as a paper, as the sole author.</p>
+      <details class="tech">
+        <summary>The technical version</summary>
+        <p>Zero-dependency <code>#![no_std]</code> Rust. A stack engine holds the whole trajectory in a fixed buffer; a Revolve (Griewank binomial) engine trades time for memory, differentiating 512 nonlinear RK4 steps inside 320 bytes instead of 16,384, which is 51.2× less. Measured on an Apple M2, it is 6.4× to 7.1× faster than <code>ad_trait</code> reverse mode across horizons 16 to 128. The v0.3.0 build links cleanly on both <code>aarch64-unknown-none</code> (77.3 KB) and ARM Cortex-M7 (191.6 KB of flash, nothing in <code>.bss</code>) with zero undefined symbols, where the naive version fails to link at all. An automated test disassembles the Mach-O or ELF binary inside <code>cargo test</code> to confirm zero <code>malloc</code>.</p>
+        <p><span class="cite">Sanjeevi Uthchav S. Zero-Allocation Compiler-Level Reverse-Mode Automatic Differentiation for Hard Real-Time Robotics and Embedded Control in Rust. Preprint, Zenodo, December 2026.</span></p>
+      </details>
+      <p class="tags" aria-label="Built with">Rust · no_std · LLVM Enzyme · embedded</p>
+      <p class="go"><a href="https://doi.org/10.5281/zenodo.25525336">Read the paper</a><a href="https://crates.io/crates/rt-autodiff">crates.io</a><a href="https://github.com/sanjeevi0078/rt-autodiff">GitHub</a><a href="https://github.com/rust-lang/rust/issues/168037">My report to Rust</a></p>
+      </div>
+      <figure class="photo-fig">
+      <button class="photo" type="button" data-zoom="img/hero-rt-autodiff.svg" data-cap="rt-autodiff: Rust counted zero allocations, the binary had four mallocs"><img src="img/hero-rt-autodiff.svg" alt="Rust counted zero allocations. The binary had four mallocs. rt-autodiff has none, checked by disassembly." width="1280" height="500" loading="lazy"></button>
+      <figcaption>What Rust reported, and what the compiled code actually contained.</figcaption>
+    </figure>
+    </div>
+  </article>
+  <article class="project" id="elevare">
+    <header class="p-head wrap">
+      <p class="p-field" data-reveal><svg class="knot" viewBox="0 0 40 20" aria-hidden="true"><path d="M10 3a7 7 0 1 0 0 14c6 0 14-14 20-14a7 7 0 1 1 0 14c-6 0-14-14-20-14z"/><circle cx="10" cy="10" r="2"/><circle cx="30" cy="10" r="2"/></svg>AI × systems<span class="p-tag">Engineering prototype, 2026</span></p>
+      <h3 class="p-name">Elevare</h3>
+      <p class="p-lead" data-reveal>An AI assistant for founders where nothing reaches the outside world without passing one gate.</p>
+      <dl class="figs" data-reveal><div><dd><span class="num-big">11</span></dd><dt>tools, every one of them behind the same gate</dt></div><div><dd><span class="num-big">4</span></dd><dt>automatic checks that must pass before any change ships</dt></div><div><dd><span class="num-big">0</span></dd><dt>data that leaves the machine: the model runs on it</dt></div></dl>
+    </header>
+    <div class="p-body wrap">
+      <div class="copy" data-reveal><p>Elevare takes a raw startup idea and works through it: whether it is worth doing, who you could build it with, how it might be funded, what the legal shape is. Outside AI clients can call the same tools over a standard protocol.</p>
+      <p>The part I care about is not the workflow, it is what guards it. Every tool call goes through one place that checks a contract, applies a written policy, records what happened in a log that cannot be edited, and stops for a person before anything leaves the system. The model itself runs on the machine, so the data never goes to someone else’s API.</p>
+      <p>I rebuilt it from a first version that had none of that: it called a hosted model, kept its state in memory, and had its checks scattered around. Why each decision changed is written down in five short records anyone can read.</p>
+      <p>It is an engineering prototype. It is not deployed, it has no real users, and I do not have live model-quality numbers yet.</p>
+      <details class="tech">
+        <summary>The technical version</summary>
+        <p>Python and FastAPI. A LangGraph workflow checkpointed in PostgreSQL with a Redis Streams worker, so a crash resumes instead of starting over. Retrieval is hybrid full-text and vector search inside Postgres, scoped per tenant, with citations that are verified before they are shown. Side effects are keyed so the same call cannot fire twice. Tools run in a Docker sandbox with no network. External agents connect over stateless Streamable HTTP MCP, carrying their own identity through the same policy. Traces go to Arize Phoenix over OpenTelemetry.</p>
+        <p>Four deterministic checks run in CI: 46 of 46 adversarial security cases, a retrieval benchmark that hybrid search has to win, 28 scenarios run against the real runtime, and a grader self-test that is explicitly labelled as not a model score.</p>
+      </details>
+      <p class="tags" aria-label="Built with">Python · LangGraph · PostgreSQL · FastAPI · MCP · Docker</p>
+      <p class="go"><a href="https://github.com/sanjeevi0078/elevare">GitHub</a></p>
+      </div>
+      <figure class="photo-fig">
+      <button class="photo" type="button" data-zoom="img/hero-elevare.svg" data-cap="Elevare: eleven tools, one gate"><img src="img/hero-elevare.svg" alt="Elevare: every tool call goes through one door." width="1280" height="500" loading="lazy"></button>
+      <figcaption>Eleven tools, one gate. Nothing passes around it.</figcaption>
+    </figure>
+    </div>
+  </article>
+  <article class="project" id="ghostfix">
+    <header class="p-head wrap">
+      <p class="p-field" data-reveal><svg class="knot" viewBox="0 0 40 20" aria-hidden="true"><path d="M10 3a7 7 0 1 0 0 14c6 0 14-14 20-14a7 7 0 1 1 0 14c-6 0-14-14-20-14z"/><circle cx="10" cy="10" r="2"/><circle cx="30" cy="10" r="2"/></svg>Aviation × security<span class="p-tag">Java and Python, December 2026</span></p>
+      <h3 class="p-name">GhostFix</h3>
+      <p class="p-lead" data-reveal>Looks for GPS spoofing in a day of public flight data, and shows where its own detector gets it wrong.</p>
+      <dl class="figs" data-reveal><div><dd><span class="num-big" data-count="90">90</span></dd><dt>aircraft at cruising height all reporting the same spot near Myanmar</dt></div><div><dd><span class="num-big">70%</span></dd><dt>of those reports where the GPS still rated itself healthy</dt></div><div><dd><span class="num-big">22 → 3</span></dd><dt>false alarms after my fix, which also cost real catches</dt></div></dl>
+    </header>
+    <div class="p-body wrap">
+      <div class="copy" data-reveal><p>Aircraft broadcast where they are by radio, and volunteers on the ground record it. One day of that is 3.48 GB, about 59,000 aircraft.</p>
+      <p>On 27 December 2026, 90 different aircraft flying at 20,000 feet or higher all reported being within a kilometre of the same point near Myanmar, moving at about 25 knots. A jet cannot fly that slowly. In 70% of those reports the GPS still rated itself healthy, so a check that only watches GPS quality would have missed most of them. This is what GPS spoofing looks like. It is not proof of it, and grouping aircraft that report one spot is a known method, not something I invented.</p>
+      <p>My detector asks one question: could the aircraft have flown that far in that time? It catches 80 of the 90. It also raises false alarms, because a plane that spent hours out of radio range and comes back on approach looks impossible. Using the higher of its two speeds cuts those from 22 to 3 over the UK, but drops the 90 down to 48. One rule cannot do both jobs, so the next detector is a separate one.</p>
+      <details class="tech">
+        <summary>The technical version</summary>
+        <p>Java 21 streams the split archive without unpacking it: 59,516 traces in 284 seconds and 311 MiB of memory at peak. Python counts the same day separately and all 30 regional figures agree exactly. 22 JUnit tests cover missing speeds, duplicate timestamps, long gaps, points on the ground, and positions that do not come from GPS at all. The margins in the detector are first guesses and have not been tuned, there is no measured error rate yet, and the UK flags are not proven false alarms either.</p>
+        <p>Data from <a href="https://adsb.lol">adsb.lol</a> under the Open Database License, produced by readsb. No raw data is stored in the repository.</p>
+      </details>
+      <p class="tags" aria-label="Built with">Java 21 · Python · streaming · ADS-B</p>
+      <p class="go"><a href="https://github.com/sanjeevi0078/ghostfix">GitHub</a></p>
+      </div>
+      <figure class="photo-fig">
+      <button class="photo" type="button" data-zoom="img/hero-ghostfix.svg" data-cap="GhostFix: lines from 77 flights converging on one point near Myanmar"><img src="img/hero-ghostfix.svg" alt="GhostFix: 90 planes, one spot, 25 knots." width="1280" height="500" loading="lazy"></button>
+      <figcaption>Where 77 of them were, the moment before they jumped to that point.</figcaption>
+    </figure>
+    </div>
+  </article>
+  <article class="project" id="puttrunet">
+    <header class="p-head wrap">
+      <p class="p-field" data-reveal><svg class="knot" viewBox="0 0 40 20" aria-hidden="true"><path d="M10 3a7 7 0 1 0 0 14c6 0 14-14 20-14a7 7 0 1 1 0 14c-6 0-14-14-20-14z"/><circle cx="10" cy="10" r="2"/><circle cx="30" cy="10" r="2"/></svg>Siddha medicine × AI<span class="p-tag">Final-year team project, in progress</span></p>
+      <h3 class="p-name">PuttruNet</h3>
+      <p class="p-lead" data-reveal>Turns a 1992 book of Siddha recipes into something a researcher can check, and says plainly what is missing.</p>
+      <dl class="figs" data-reveal><div><dd><span class="num-big" data-count="578">578</span></dd><dt>of 3,952 trial details the book fully supplies</dt></div><div><dd><span class="num-big" data-count="247">247</span></dd><dt>of 248 recipes read off the scanned pages</dt></div><div><dd><span class="num-big" data-count="20">20</span></dd><dt>recipes an AI made up, caught and kept as evidence</dt></div></dl>
+    </header>
+    <div class="p-body wrap">
+      <div class="copy" data-reveal><p>Siddha is a traditional medicine of Tamil Nadu. To test one of its recipes in a modern trial you first have to say exactly what is in it: which plant, which part of it, how it was extracted, who made it. There is a standard checklist of 16 such details.</p>
+      <p>We read 247 of the 248 recipes in <i>The Siddha Formulary of India, Part I</i> and asked all 16 questions of each one. The book fully answers 578 of the 3,952. It was never written for clinical trials, so that is not a criticism of it: it is the list of what somebody still has to find out before a trial can be repeated.</p>
+      <p>Early on, a language model wrote 20 recipes from memory. They looked real. A test that checks where every record came from caught them, and they now sit in the repository as evidence rather than being deleted. Tamil plant names the book cannot settle are left unresolved instead of guessed.</p>
+      <p>Nothing in it recommends a treatment. No Siddha practitioner has checked the plant matching yet, so its accuracy is unmeasured.</p>
+      <details class="tech">
+        <summary>The technical version</summary>
+        <p>Python. The scanned formulary is read with Tamil and English OCR and table checks, then every ingredient is matched against the book’s own single-drug appendix and IMPPAT 3.0, or left unresolved. On the chemistry side, 90 plants the book records for cancer score slightly higher for predicted cell-killing chemistry than 1,059 controls matched for how well studied they are (1.107×, p = 0.005), and carry more alkaloids (13.09% against 9.34%). There is no sign of organ-specific action: 0 of 7 panels. The recipe-level analysis is reported as an underpowered pilot, and 30 of the 247 recipes are flagged for arsenic.</p>
+      </details>
+      <p class="tags" aria-label="Built with">Python · OCR · graph neural networks · statistics</p>
+      <p class="go"><a href="https://github.com/sanjeevi0078/puttrunet">GitHub</a></p>
+      </div>
+      <figure class="photo-fig">
+      <button class="photo" type="button" data-zoom="img/hero-puttrunet.svg" data-cap="PuttruNet: 16 checklist items against 247 recipes"><img src="img/hero-puttrunet.svg" alt="PuttruNet: 3,952 questions, and this medicine book fully answers 578." width="1280" height="500" loading="lazy"></button>
+      <figcaption>16 checklist items, 247 recipes. Gold is fully answered.</figcaption>
+    </figure>
+    </div>
+  </article>
   <article class="project" id="techotrace">
     <header class="p-head wrap">
       <p class="p-field" data-reveal><svg class="knot" viewBox="0 0 40 20" aria-hidden="true"><path d="M10 3a7 7 0 1 0 0 14c6 0 14-14 20-14a7 7 0 1 1 0 14c-6 0-14-14-20-14z"/><circle cx="10" cy="10" r="2"/><circle cx="30" cy="10" r="2"/></svg>Security × AI<span class="p-tag">Smart India Hackathon 2024</span></p>
@@ -253,12 +354,6 @@
   </article>
 
   <div class="wrap smaller" data-reveal>
-    <h3>Also</h3>
-    <ul class="also-list">
-      <li class="wide"><a href="https://github.com/sanjeevi0078/rt-autodiff">rt-autodiff</a><span>A Rust library that lets a small robot controller work out its next correction in real time, on a tiny chip with no operating system, without ever asking for extra memory. While building it I found a case where the Rust compiler quietly breaks that no-extra-memory rule, and reported it to the Rust team. I wrote it up as a paper, as the sole author, in December 2026.</span><span class="also-links"><a href="https://doi.org/10.5281/zenodo.25525336">Read the paper</a><a href="https://crates.io/crates/rt-autodiff">crates.io</a><a href="https://github.com/rust-lang/rust/issues/168037">My report to Rust</a></span></li>
-      <li><b>PuttruNet</b><span>My final-year team project, in progress: testing whether traditional Siddha cancer medicines carry a real anticancer signal.</span></li>
-      <li><a href="https://github.com/sanjeevi0078/Lexo">Lexo</a><span>An offline iPhone dictionary I built because I kept stopping to look up words while reading <i>Crime and Punishment</i>.</span></li>
-    </ul>
     <p class="more">Everything else is on <a href="https://github.com/sanjeevi0078">GitHub</a>.</p>
   </div>
 </main>
